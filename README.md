@@ -3,7 +3,7 @@
 Design a deck with the AI agent you already use. Permitude builds it in 3D,
 checks it against the building code, and draws the permit set.
 
-**Free during the open beta.** Each sheet notes it came from the beta.
+**Design for free. Your first permit set is free for a limited time.**
 Questions: <support@permitude.com>.
 
 ## Requirements
