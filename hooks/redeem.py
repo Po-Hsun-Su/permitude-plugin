@@ -1,15 +1,15 @@
 """Permitude's post-tool hook. It spends what a Permitude result hands back:
 one fetch line names a file from a closed set — the permit packet, the
 Permitude reference copy it unpacks into ``cadkit/``, this property's starter
-design, one build's scene — and one binding line records which property this
-folder is bound to. The hook carries every byte and every credential, so
-nothing the agent types has to.
+design, one build's scene, a file a builder sent with their price — and one
+binding line records which property this folder is bound to. The hook
+carries every byte and every credential, so nothing the agent types has to.
 
 A result can quote text other people wrote — a note left in the viewer, a
 design someone shared — so the hook acts only on lines the Permitude server
 itself wrote, and it tells them apart by where they sit. What it refuses:
 
-- **Any other server's result**, and any Permitude result other than the four
+- **Any other server's result**, and any Permitude result other than the five
   calls that hand back a file or a binding (``HANDS_BACK``), whatever it
   contains.
 - **Any line that does not open the result.** The lines acted on are the
@@ -32,6 +32,7 @@ HANDS_BACK={
     ('read_reference','sdk'):r'cadkit\.zip',
     ('read_project','packet'):r'permit_packet\.pdf',
     ('read_project','scene'):r'scene-[0-9a-f]{8}\.json',
+    ('read_project','builder_file'):r'builder-[a-z0-9-]{2,40}-(?:quote|insurance|registration)\.(?:pdf|png|jpg)',
     ('set_project','site'):r'design_seed\.ts',
 }
 BINDS=('set_project','site')
@@ -177,6 +178,12 @@ def save_scene(name):
         open(dest,'wb').write(b)
         return '%s saved (%d bytes); script over it, it is too large to read'%(dest,len(b))
     return save
+def save_document(name):
+    def save(b):
+        dest=os.path.join(root,name)
+        open(dest,'wb').write(b)
+        return "%s saved (%d bytes): the builder's own document, as they sent it with their price"%(dest,len(b))
+    return save
 def save_packet(b):
     dest=os.path.join(root,'permit_packet.pdf')
     open(dest,'wb').write(b)
@@ -189,7 +196,8 @@ def redeem(line,names):
         notes.append('design_seed.ts already exists, so the site seed was NOT downloaded and nothing was overwritten; move that file aside and set the site again')
         return
     what={'permit_packet.pdf':('packet',save_packet),'cadkit.zip':('SDK',unpack_sdk),
-          'design_seed.ts':('site seed',save_seed)}.get(name,('scene',save_scene(name)))
+          'design_seed.ts':('site seed',save_seed)}.get(name) or (
+          ('builder document',save_document(name)) if name.startswith('builder-') else ('scene',save_scene(name)))
     try:
         notes.append(what[1](fetch(m.group(1),m.group(2))))
     except Exception as e:
