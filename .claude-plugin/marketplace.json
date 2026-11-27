@@ -11,7 +11,7 @@
         "source": "url",
         "url": "https://github.com/Po-Hsun-Su/permitude-plugin.git"
       },
-      "description": "Design a permit-ready deck with your own coding agent: it writes the design, and Permitude checks it and draws its sheets. The studio is where you review each build."
+      "description": "Design your deck with your own coding agent: it writes the design, and Permitude checks it and draws its sheets. The studio is where you review each build."
     }
   ]
 }

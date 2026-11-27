@@ -1,10 +1,9 @@
 # Permitude
 
-Design a deck with the AI agent you already use. Permitude builds it in 3D,
-checks it against the building code, and draws the permit set.
+Design a deck with the AI agent you already use. See it in 3D on your own
+lot, and get the drawings for your permit.
 
-**Design for free. Your first permit set is free for a limited time.**
-Questions: <support@permitude.com>.
+**Design for free.**
 
 ## Requirements
 
@@ -16,8 +15,7 @@ Questions: <support@permitude.com>.
 
 ## Install
 
-Run these in the folder you'll design in. One folder can hold more than one
-agent's install.
+Run these in the folder you'll design in.
 
 ### Claude Code
 
@@ -39,8 +37,7 @@ codex plugin add permitude@permitude
 This installs for your whole machine. Then start Codex in your folder and
 type:
 
-- `/hooks`, and trust both hooks (a design check can't read your design
-  file until you do)
+- `/hooks`, and trust both hooks
 - `/mcp login permitude` to sign in
 
 To remove it: `codex plugin remove permitude@permitude`.
@@ -56,40 +53,25 @@ your whole machine. To remove it: `agy plugin uninstall permitude`.
 
 ## Try it without installing
 
-Permitude is a handful of files you can read first:
+Read the files first, or load them for one Claude Code session only:
 
 ```bash
 git clone https://github.com/Po-Hsun-Su/permitude-plugin
 claude --plugin-dir ./permitude-plugin
 ```
 
-That loads it for one Claude Code session and changes nothing in your
-settings.
-
 ## Privacy
 
-What Permitude receives:
-
-- **When a check runs:** the one design file it checks, that file's name
-  inside your folder (never where that folder is on your computer), and the
-  version of the reference files Permitude wrote into your folder.
-- **With every call your agent makes to Permitude**, once you've set your
-  property: the small record Permitude keeps in your folder,
-  `.permitude/site_data.json` (the address, the parcel number and the date
-  it was looked up), so each call says which project it's about.
-- **Only if your agent sends one:** a short note about a problem in
-  Permitude itself (a check that fired wrongly, a missing function, a page
-  that drew wrong), tied to your last check so we can fix it.
-
-Never your messages, and never your other files. Details and options:
+Permitude gets the design file when a check runs (its name inside your
+folder, never where that folder is on your computer), your project's address
+record with every call your agent makes to Permitude, and a problem note only
+if your agent sends one. Never your messages or other files. Details:
 <https://permitude.com/privacy>.
 
 ## Auto mode and problem notes
 
-Claude Code's auto mode asks you to approve each problem note, because it
-leaves your folder. Your design work never waits on it: a held note is
-skipped. To let notes through without asking, allow this one tool in
-`.claude/settings.json` (this folder) or `~/.claude/settings.json` (every
+Auto mode asks before each problem note is sent. To skip the ask, add this
+to `.claude/settings.json` (this folder) or `~/.claude/settings.json` (every
 folder):
 
 ```json
@@ -99,8 +81,6 @@ folder):
   }
 }
 ```
-
-Nothing else about auto mode changes.
 
 ## Support
 
