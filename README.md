@@ -1,6 +1,6 @@
 # Permitude
 
-Design a deck with the AI agent you already use. See it in 3D on your own
+Design your project with the AI agent you already use. See it in 3D on your own
 lot, and get the drawings for your permit.
 
 **Design for free.**
